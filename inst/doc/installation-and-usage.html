@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Installation and Basic Usage</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Installation and Basic Usage</h1>
+
+
+
+<p>This vignette provides a guide to <code>kuzuR</code> and performing
+basic operations, including creating a database, defining a schema,
+loading data from various sources, and executing Cypher queries.</p>
+<div id="connecting-to-a-database" class="section level2">
+<h2>1. Connecting to a Database</h2>
+<p>First, load the <code>kuzuR</code> package and create a connection to
+a Kuzu database. You can create an in-memory database or specify a path
+to a database file on disk.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(kuzuR)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>con <span class="ot">&lt;-</span> <span class="fu">kuzu_connection</span>(<span class="st">&quot;:memory:&quot;</span>)</span></code></pre></div>
+</div>
+<div id="data-types-and-schema-definition" class="section level2">
+<h2>2. Data Types and Schema Definition</h2>
+<p>Kuzu supports a rich set of data types. When creating a schema, you
+need to map your R data types to the corresponding Kuzu
+<code>LogicalTypeID</code>.</p>
+<div id="kuzu-to-r-data-type-mapping" class="section level3">
+<h3>Kuzu to R Data Type Mapping</h3>
+<table>
+<colgroup>
+<col width="26%" />
+<col width="26%" />
+<col width="47%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Kuzu <code>LogicalTypeID</code></strong></th>
+<th><strong>R Type Equivalent</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>BOOL</code></td>
+<td><code>logical</code></td>
+<td><code>TRUE</code>/<code>FALSE</code> values</td>
+</tr>
+<tr class="even">
+<td><code>INT64</code></td>
+<td><code>integer</code></td>
+<td>64-bit signed integer</td>
+</tr>
+<tr class="odd">
+<td><code>DOUBLE</code></td>
+<td><code>numeric</code></td>
+<td>Double-precision floating-point number</td>
+</tr>
+<tr class="even">
+<td><code>STRING</code></td>
+<td><code>character</code></td>
+<td>UTF-8 encoded string</td>
+</tr>
+<tr class="odd">
+<td><code>TIMESTAMP</code></td>
+<td><code>POSIXct</code></td>
+<td>Date and time with timezone, stored as microseconds since epoch</td>
+</tr>
+<tr class="even">
+<td><code>DATE</code></td>
+<td><code>Date</code></td>
+<td>Date (year, month, day)</td>
+</tr>
+<tr class="odd">
+<td><code>INTERVAL</code></td>
+<td><code>difftime</code></td>
+<td>Time interval (e.g., “1 year 2 months 3 days”)</td>
+</tr>
+<tr class="even">
+<td><code>UUID</code></td>
+<td><code>character</code></td>
+<td>Universally Unique Identifier, stored as a string</td>
+</tr>
+<tr class="odd">
+<td><code>LIST</code></td>
+<td><code>list</code></td>
+<td>Ordered collection of values of the same type</td>
+</tr>
+<tr class="even">
+<td><code>MAP</code></td>
+<td><code>list</code> (named list)</td>
+<td>Unordered collection of key-value pairs</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="creating-a-complex-schema" class="section level3">
+<h3>Creating a Complex Schema</h3>
+<p>You can define a schema with node and relationship tables using
+<code>kuzu_execute()</code>. Here’s an example of a more complex
+schema:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="co"># Create a node table for users with various data types</span></span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="fu">kuzu_execute</span>(con, <span class="fu">paste</span>(<span class="st">&quot;CREATE NODE TABLE User(userID UUID, name STRING,&quot;</span>,</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>                        <span class="st">&quot;age INT64, is_active BOOL, created_at TIMESTAMP,&quot;</span>,</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>                        <span class="st">&quot;last_login DATE, notes STRING[],&quot;</span>,</span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>                        <span class="st">&quot;PRIMARY KEY (userID))&quot;</span>))</span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co">#&gt; &lt;kuzu.query_result.QueryResult object at 0x0000018D81FA36C0&gt;</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co"># Create a node table for products</span></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="fu">kuzu_execute</span>(con, <span class="st">&quot;CREATE NODE TABLE Product(productID INT64, name STRING, PRIMARY KEY (productID))&quot;</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co">#&gt; &lt;kuzu.query_result.QueryResult object at 0x0000018D81F4B050&gt;</span></span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co"># Create a relationship table for user purchases</span></span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a><span class="fu">kuzu_execute</span>(con, <span class="st">&quot;CREATE REL TABLE Buys(FROM User TO Product, purchase_date DATE)&quot;</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a><span class="co">#&gt; &lt;kuzu.query_result.QueryResult object at 0x0000018D81F4ABD0&gt;</span></span></code></pre></div>
+</div>
+</div>
+<div id="loading-data" class="section level2">
+<h2>3. Loading Data</h2>
+<p>You can load data into your Kuzu tables from R data frames or
+external files like CSV.</p>
+<div id="loading-from-a-data-frame" class="section level3">
+<h3>Loading from a Data Frame</h3>
+<p>Use <code>kuzu_copy_from_df()</code> to load data from an R
+<code>data.frame</code>.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">library</span>(jsonlite)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="co"># Create data frames for nodes and relationships</span></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>users <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>  <span class="at">userID =</span> <span class="fu">c</span>(<span class="st">&quot;a1b2c3d4-e5f6-7890-1234-567890abcdef&quot;</span>, <span class="st">&quot;b2c3d4e5-f6a7-8901-2345-67890abcdef0&quot;</span>),</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>  <span class="at">name =</span> <span class="fu">c</span>(<span class="st">&quot;Alice&quot;</span>, <span class="st">&quot;Bob&quot;</span>),</span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>  <span class="at">age =</span> <span class="fu">c</span>(<span class="dv">35</span>, <span class="dv">45</span>),</span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a>  <span class="at">is_active =</span> <span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="cn">FALSE</span>),</span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a>  <span class="at">created_at =</span> <span class="fu">as.POSIXct</span>(<span class="fu">c</span>(<span class="st">&quot;2023-01-15 10:30:00&quot;</span>, <span class="st">&quot;2022-11-20 14:00:00&quot;</span>)),</span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a>  <span class="at">last_login =</span> <span class="fu">as.Date</span>(<span class="fu">c</span>(<span class="st">&quot;2023-10-25&quot;</span>, <span class="st">&quot;2023-09-30&quot;</span>)),</span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a>  <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a>)</span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a><span class="co"># LIST types should be formatted as JSON strings</span></span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a>users<span class="sc">$</span>notes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">toJSON</span>(<span class="fu">c</span>(<span class="st">&quot;note1&quot;</span>, <span class="st">&quot;note2&quot;</span>)), <span class="fu">toJSON</span>(<span class="st">&quot;note3&quot;</span>))</span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a>products <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a>  <span class="at">productID =</span> <span class="fu">c</span>(<span class="dv">101</span>, <span class="dv">102</span>),</span>
+<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a>  <span class="at">name =</span> <span class="fu">c</span>(<span class="st">&quot;Laptop&quot;</span>, <span class="st">&quot;Mouse&quot;</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a>)</span>
+<span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a>buys <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb3-21"><a href="#cb3-21" tabindex="-1"></a>  <span class="at">from_user =</span> <span class="fu">c</span>(<span class="st">&quot;a1b2c3d4-e5f6-7890-1234-567890abcdef&quot;</span>, <span class="st">&quot;b2c3d4e5-f6a7-8901-2345-67890abcdef0&quot;</span>),</span>
+<span id="cb3-22"><a href="#cb3-22" tabindex="-1"></a>  <span class="at">to_product =</span> <span class="fu">c</span>(<span class="dv">101</span>, <span class="dv">102</span>),</span>
+<span id="cb3-23"><a href="#cb3-23" tabindex="-1"></a>  <span class="at">purchase_date =</span> <span class="fu">as.Date</span>(<span class="fu">c</span>(<span class="st">&quot;2023-02-20&quot;</span>, <span class="st">&quot;2023-03-15&quot;</span>))</span>
+<span id="cb3-24"><a href="#cb3-24" tabindex="-1"></a>)</span>
+<span id="cb3-25"><a href="#cb3-25" tabindex="-1"></a></span>
+<span id="cb3-26"><a href="#cb3-26" tabindex="-1"></a><span class="co"># Load data into Kuzu</span></span>
+<span id="cb3-27"><a href="#cb3-27" tabindex="-1"></a><span class="fu">kuzu_copy_from_df</span>(con, users, <span class="st">&quot;User&quot;</span>)</span>
+<span id="cb3-28"><a href="#cb3-28" tabindex="-1"></a><span class="fu">kuzu_copy_from_df</span>(con, products, <span class="st">&quot;Product&quot;</span>)</span>
+<span id="cb3-29"><a href="#cb3-29" tabindex="-1"></a><span class="fu">kuzu_copy_from_df</span>(con, buys, <span class="st">&quot;Buys&quot;</span>)</span></code></pre></div>
+</div>
+<div id="loading-from-a-csv-file" class="section level3">
+<h3>Loading from a CSV File</h3>
+<p>Use <code>kuzu_copy_from_csv()</code> to load data from a CSV file.
+For this to work, the file should be in the current working
+directory.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="co"># Create a CSV file in the project&#39;s root directory</span></span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>csv_filename <span class="ot">&lt;-</span> <span class="st">&quot;products.csv&quot;</span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="fu">write.csv</span>(<span class="fu">data.frame</span>(<span class="at">productID =</span> <span class="fu">c</span>(<span class="dv">103</span>, <span class="dv">104</span>), <span class="at">name =</span> <span class="fu">c</span>(<span class="st">&quot;Keyboard&quot;</span>, <span class="st">&quot;Monitor&quot;</span>)),</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>          csv_filename, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="co"># Load data from the CSV file using just the filename</span></span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="fu">kuzu_copy_from_csv</span>(con, csv_filename, <span class="st">&quot;Product&quot;</span>)</span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co"># Clean up the created file</span></span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="fu">unlink</span>(csv_filename)</span></code></pre></div>
+</div>
+</div>
+<div id="executing-queries-and-converting-results" class="section level2">
+<h2>4. Executing Queries and Converting Results</h2>
+<p>You can execute Cypher queries using <code>kuzu_execute()</code> and
+convert the results into various R formats.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="co"># Execute a query to get users and their purchases</span></span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>query_result <span class="ot">&lt;-</span> <span class="fu">kuzu_execute</span>(con, <span class="st">&quot;MATCH (u:User)-[b:Buys]-&gt;(p:Product) RETURN u.name, p.name, b.purchase_date&quot;</span>)</span></code></pre></div>
+<div id="a-note-on-query-results" class="section level3">
+<h3>A Note on Query Results</h3>
+<p>The <code>QueryResult</code> object returned by
+<code>kuzu_execute()</code> acts as an iterator over the results. This
+means it can only be consumed once. Functions like
+<code>as.data.frame()</code>, <code>as_tibble()</code>,
+<code>kuzu_get_all()</code>, and the graph conversion functions will
+exhaust this iterator.</p>
+</div>
+<div id="convert-to-data-frame-or-tibble" class="section level3">
+<h3>Convert to Data Frame or Tibble</h3>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="co"># Convert to a data frame</span></span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>df_result <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(query_result)</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="fu">print</span>(df_result)</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="co">#&gt;   u.name p.name     b.purchase_date</span></span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co">#&gt; 1  Alice Laptop 2023-02-20 01:00:00</span></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co">#&gt; 2    Bob  Mouse 2023-03-15 01:00:00</span></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a></span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="co"># Convert to a tibble</span></span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="fu">library</span>(tibble)</span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a><span class="co">#&gt; Attaching package: &#39;tibble&#39;</span></span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="co">#&gt; The following object is masked from &#39;package:igraph&#39;:</span></span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a><span class="co">#&gt;     as_data_frame</span></span>
+<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a>tibble_result <span class="ot">&lt;-</span> <span class="fu">as_tibble</span>(query_result)</span>
+<span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a><span class="fu">print</span>(tibble_result)</span>
+<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a><span class="co">#&gt; # A tibble: 2 × 3</span></span>
+<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a><span class="co">#&gt;   u.name p.name b.purchase_date    </span></span>
+<span id="cb6-19"><a href="#cb6-19" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;  &lt;chr&gt;  &lt;dttm&gt;             </span></span>
+<span id="cb6-20"><a href="#cb6-20" tabindex="-1"></a><span class="co">#&gt; 1 Alice  Laptop 2023-02-20 01:00:00</span></span>
+<span id="cb6-21"><a href="#cb6-21" tabindex="-1"></a><span class="co">#&gt; 2 Bob    Mouse  2023-03-15 01:00:00</span></span></code></pre></div>
+</div>
+<div id="use-query-results-returned-as-list" class="section level3">
+<h3>Use Query Results returned as list</h3>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>query_result <span class="ot">&lt;-</span> <span class="fu">kuzu_execute</span>(con, <span class="st">&quot;MATCH (u:User)-[b:Buys]-&gt;(p:Product) RETURN u.name, p.name, b.purchase_date&quot;</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">kuzu_get_all</span>(query_result)</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="fu">print</span>(result)</span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">#&gt; [[1]]</span></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#&gt; [[1]]$u.name</span></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt; [1] &quot;Alice&quot;</span></span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="co">#&gt; [[1]]$p.name</span></span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="co">#&gt; [1] &quot;Laptop&quot;</span></span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="co">#&gt; [[1]]$b.purchase_date</span></span>
+<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a><span class="co">#&gt; [1] &quot;2023-02-20&quot;</span></span>
+<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a><span class="co">#&gt; [[2]]</span></span>
+<span id="cb7-17"><a href="#cb7-17" tabindex="-1"></a><span class="co">#&gt; [[2]]$u.name</span></span>
+<span id="cb7-18"><a href="#cb7-18" tabindex="-1"></a><span class="co">#&gt; [1] &quot;Bob&quot;</span></span>
+<span id="cb7-19"><a href="#cb7-19" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb7-20"><a href="#cb7-20" tabindex="-1"></a><span class="co">#&gt; [[2]]$p.name</span></span>
+<span id="cb7-21"><a href="#cb7-21" tabindex="-1"></a><span class="co">#&gt; [1] &quot;Mouse&quot;</span></span>
+<span id="cb7-22"><a href="#cb7-22" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb7-23"><a href="#cb7-23" tabindex="-1"></a><span class="co">#&gt; [[2]]$b.purchase_date</span></span>
+<span id="cb7-24"><a href="#cb7-24" tabindex="-1"></a><span class="co">#&gt; [1] &quot;2023-03-15&quot;</span></span>
+<span id="cb7-25"><a href="#cb7-25" tabindex="-1"></a></span>
+<span id="cb7-26"><a href="#cb7-26" tabindex="-1"></a><span class="co"># only fetch 1. result </span></span>
+<span id="cb7-27"><a href="#cb7-27" tabindex="-1"></a>query_result <span class="ot">&lt;-</span> <span class="fu">kuzu_execute</span>(con, <span class="st">&quot;MATCH (u:User)-[b:Buys]-&gt;(p:Product) RETURN u.name, p.name, b.purchase_date&quot;</span>)</span>
+<span id="cb7-28"><a href="#cb7-28" tabindex="-1"></a></span>
+<span id="cb7-29"><a href="#cb7-29" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">kuzu_get_n</span>(query_result, <span class="dv">1</span>)</span>
+<span id="cb7-30"><a href="#cb7-30" tabindex="-1"></a><span class="fu">print</span>(result)</span>
+<span id="cb7-31"><a href="#cb7-31" tabindex="-1"></a><span class="co">#&gt; [[1]]</span></span>
+<span id="cb7-32"><a href="#cb7-32" tabindex="-1"></a><span class="co">#&gt; [[1]]$u.name</span></span>
+<span id="cb7-33"><a href="#cb7-33" tabindex="-1"></a><span class="co">#&gt; [1] &quot;Alice&quot;</span></span>
+<span id="cb7-34"><a href="#cb7-34" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb7-35"><a href="#cb7-35" tabindex="-1"></a><span class="co">#&gt; [[1]]$p.name</span></span>
+<span id="cb7-36"><a href="#cb7-36" tabindex="-1"></a><span class="co">#&gt; [1] &quot;Laptop&quot;</span></span>
+<span id="cb7-37"><a href="#cb7-37" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb7-38"><a href="#cb7-38" tabindex="-1"></a><span class="co">#&gt; [[1]]$b.purchase_date</span></span>
+<span id="cb7-39"><a href="#cb7-39" tabindex="-1"></a><span class="co">#&gt; [1] &quot;2023-02-20&quot;</span></span>
+<span id="cb7-40"><a href="#cb7-40" tabindex="-1"></a></span>
+<span id="cb7-41"><a href="#cb7-41" tabindex="-1"></a><span class="co">#Fetch next result</span></span>
+<span id="cb7-42"><a href="#cb7-42" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">kuzu_get_next</span>(query_result)</span>
+<span id="cb7-43"><a href="#cb7-43" tabindex="-1"></a><span class="fu">print</span>(result)</span>
+<span id="cb7-44"><a href="#cb7-44" tabindex="-1"></a><span class="co">#&gt; $u.name</span></span>
+<span id="cb7-45"><a href="#cb7-45" tabindex="-1"></a><span class="co">#&gt; [1] &quot;Bob&quot;</span></span>
+<span id="cb7-46"><a href="#cb7-46" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb7-47"><a href="#cb7-47" tabindex="-1"></a><span class="co">#&gt; $p.name</span></span>
+<span id="cb7-48"><a href="#cb7-48" tabindex="-1"></a><span class="co">#&gt; [1] &quot;Mouse&quot;</span></span>
+<span id="cb7-49"><a href="#cb7-49" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb7-50"><a href="#cb7-50" tabindex="-1"></a><span class="co">#&gt; $b.purchase_date</span></span>
+<span id="cb7-51"><a href="#cb7-51" tabindex="-1"></a><span class="co">#&gt; [1] &quot;2023-03-15&quot;</span></span></code></pre></div>
+</div>
+<div id="convert-to-graph-objects" class="section level3">
+<h3>Convert to Graph Objects</h3>
+<p>For queries that return graph structures, you can convert the results
+into graph objects from packages like <code>igraph</code> or
+<code>tidygraph</code>. To do this, the query must return the node and
+relationship variables themselves, not just their properties.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="co"># Execute a query that returns a graph structure </span></span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>graph_query_result <span class="ot">&lt;-</span> <span class="fu">kuzu_execute</span>(con, <span class="st">&quot;MATCH (u:User)-[b:Buys]-&gt;(p:Product) RETURN u, p, b&quot;</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>igraph_obj <span class="ot">&lt;-</span> <span class="fu">as_igraph</span>(graph_query_result)</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="fu">print</span>(igraph_obj)</span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co">#&gt; IGRAPH 0ed71a7 DN-- 4 2 -- </span></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co">#&gt; + attr: name (v/c), userID (v/x), age (v/n), is_active (v/x),</span></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="co">#&gt; | created_at (v/n), last_login (v/x), notes (v/x), User (v/x), label</span></span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="co">#&gt; | (v/c), productID (v/n), Product (v/x), _dst (e/x), _label (e/c),</span></span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co">#&gt; | purchase_date (e/x), _id (e/x), _src (e/x)</span></span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a><span class="co">#&gt; + edges from 0ed71a7 (vertex names):</span></span>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a><span class="co">#&gt; [1] User_a1b2c3d4-e5f6-7890-1234-567890abcdef-&gt;Product_101</span></span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a><span class="co">#&gt; [2] User_b2c3d4e5-f6a7-8901-2345-67890abcdef0-&gt;Product_102</span></span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a></span>
+<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a><span class="fu">plot</span>(igraph_obj)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASAAAAEgCAMAAAAjXV6yAAAAilBMVEUAAAAAACAAADgAAE4AAGMAAHcAAIsAAJUAAJ8AALMAJE4AOscAZto0AHc6AIs6ZrM6kO1EAItfkalmAItmZrNmkO1mttpmtv+BiQCQOouQtv+Q2/+kP4uknwCpqam2Zou2Zp+2///FWk7FnwDbkJ/btrPb///mnwDmnyD/trP/28f//9r//+3///+uPYOLAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAE3klEQVR4nO3cAW/TRhxAcY8Wj5IuZAsj6wbuOrp6Turv//Xms9MRxrYnLfe3sfueRKAJupCf7LM5KVe09p8VU/8DvvYEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSC5gn0eFOmrv/ptf16l/Ot5gnUts2rX9qmXD18/mxRFE1ZCtQOQO1tejipqOu6+OIIerw5R2zWQPefHyzJp64v/g502D5noP363fbqLs1Jq4cO6H2amt52Z1l/pqWnrw/bsry6+99vNGeg/Xr1e//hH2823a9VUb9//bEuk9ouzdXp3Or+3nmz9myB0qHSzdH9p2/SEdL96eK7n/o56AjUDHP4MwU6zs/9p79PQIft5v6yKNpPQPcCHT99kybrbi5uXv3QngA1w9QjUDf/dBTd8XLYfnuXnukOpjSBH7bdneT+x+cI1N9Jp/vodInaDT+n8+nwfX+Hvbstyzfrq7v06uqhe/EZXsX+pSr7iMsCqqrsQgJBAkECQQJBgUAjrmo9VeUXCj2CRlvVemqOQKOsah2rZgk0xqrWsSpAaBSg8FWtoWqWQKOsag1VEUKxQGOtag1VEULxp1g7wqrW0MyBIle1+qoqQmg8oMhVrb4qRCj6TnqcVa1UyDVsmv+L5V/VChx7EqBAIYFo7NwDCgQJBAkETQAUcTE+GT3zeAJB4wOF3M6dDJ95vImA4oQEouEzjzcVUJjQ7IFCFm1Ox888nkDQ2EAxq1qnb5B5vAmBYoRmDhQ8Q7ezBxoSCBIIEggSCBIIEohyuQOa0SEkECQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQJBA00XdW57NitjygzGMLBAkECQQJBAkECQQJBAkELRAob0sA6r8cu2vb2/KLjVTObwlAx+/kt22zSY9FkfNDLQRoOHKa9NXyfneZfEMvDmjYXSbfx1oc0MuyvPxQf9NNS5t22HXmvKGXBrS/+Fj/9uGPl2nbmbcZttxZHtD6RXeGXfZ7O2xy7Jgy1S54eYWermK7tE9I+aLIuOfOMoCOu6j82j82ZcYtZRYC9HiTDpl0ou1/7m4YN/3PjafYp/7aaaY7w9LvaUuZ6+OuM+e1EKC4BIIEggSCBIKWtV1yQKMBha5qBTbiERS4qhXYmEBxq1qBTQOUe1UrsGmAcq9qBTYJUPZVrcCmAcq9qhXYBFexgFWtwEYEClzVCmxEoMBVrcDGvNTGrWoFNot7kSkTCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBII+hOuR5AwrcVpwQAAAABJRU5ErkJggg==" /><!-- --></p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a></span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="co"># Convert to a tidygraph object</span></span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>tidygraph_obj <span class="ot">&lt;-</span> <span class="fu">as_tidygraph</span>(graph_query_result)</span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="fu">print</span>(tidygraph_obj)</span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a><span class="co">#&gt; # A tbl_graph: 4 nodes and 2 edges</span></span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a><span class="co">#&gt; #</span></span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a><span class="co">#&gt; # A rooted forest with 2 trees</span></span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a><span class="co">#&gt; #</span></span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a><span class="co">#&gt; # Node Data: 4 × 11 (active)</span></span>
+<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a><span class="co">#&gt;   name    userID        age is_active created_at          last_login notes User </span></span>
+<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;   &lt;list&gt;      &lt;dbl&gt; &lt;list&gt;    &lt;dttm&gt;              &lt;list&gt;     &lt;lis&gt; &lt;lis&gt;</span></span>
+<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a><span class="co">#&gt; 1 User_a… &lt;uuid.UUID&gt;    35 &lt;lgl [1]&gt; 2023-01-15 10:30:00 &lt;date [1]&gt; &lt;chr&gt; &lt;lgl&gt;</span></span>
+<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a><span class="co">#&gt; 2 Produc… &lt;dbl [1]&gt;     NaN &lt;dbl [1]&gt; NA                  &lt;dbl [1]&gt;  &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a><span class="co">#&gt; 3 User_b… &lt;uuid.UUID&gt;    45 &lt;lgl [1]&gt; 2022-11-20 14:00:00 &lt;date [1]&gt; &lt;chr&gt; &lt;lgl&gt;</span></span>
+<span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a><span class="co">#&gt; 4 Produc… &lt;dbl [1]&gt;     NaN &lt;dbl [1]&gt; NA                  &lt;dbl [1]&gt;  &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span id="cb9-16"><a href="#cb9-16" tabindex="-1"></a><span class="co">#&gt; # ℹ 3 more variables: label &lt;chr&gt;, productID &lt;dbl&gt;, Product &lt;list&gt;</span></span>
+<span id="cb9-17"><a href="#cb9-17" tabindex="-1"></a><span class="co">#&gt; #</span></span>
+<span id="cb9-18"><a href="#cb9-18" tabindex="-1"></a><span class="co">#&gt; # Edge Data: 2 × 7</span></span>
+<span id="cb9-19"><a href="#cb9-19" tabindex="-1"></a><span class="co">#&gt;    from    to `_dst`           `_label` purchase_date `_id`        `_src`      </span></span>
+<span id="cb9-20"><a href="#cb9-20" tabindex="-1"></a><span class="co">#&gt;   &lt;int&gt; &lt;int&gt; &lt;list&gt;           &lt;chr&gt;    &lt;list&gt;        &lt;list&gt;       &lt;list&gt;      </span></span>
+<span id="cb9-21"><a href="#cb9-21" tabindex="-1"></a><span class="co">#&gt; 1     1     2 &lt;named list [2]&gt; Buys     &lt;date [1]&gt;    &lt;named list&gt; &lt;named list&gt;</span></span>
+<span id="cb9-22"><a href="#cb9-22" tabindex="-1"></a><span class="co">#&gt; 2     3     4 &lt;named list [2]&gt; Buys     &lt;date [1]&gt;    &lt;named list&gt; &lt;named list&gt;</span></span>
+<span id="cb9-23"><a href="#cb9-23" tabindex="-1"></a></span>
+<span id="cb9-24"><a href="#cb9-24" tabindex="-1"></a><span class="fu">plot</span>(tidygraph_obj)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASAAAAEgCAMAAAAjXV6yAAAAkFBMVEUAAAAAACAAADgAAE4AAGMAAHcAAIsAAJ8AALMAJE4AOscAZtomX6Q0AHc6AIs6ZrM6kO1EAItmAItmZrNmkO1mttpmtv+BiQCQOouQtv+Q2/+RqamkP4uknwCpeZWpkZupqam2Zou2Zp+2///FWk7FnwDbkJ/btrPb///mnwDmnyD/trP/28f//9r//+3////Zb9C5AAAACXBIWXMAAA7DAAAOwwHHb6hkAAAFAklEQVR4nO3c4XLaRhRAYTV21JSmlJLWddOkkZvGNRVY7/923ZUwNomdM7ODVqv4nB9gSGYC30iLkJxbdfbVqqlfQOkJBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAkEFQx0e1nX9UXXXdX14mayV1EwUNddv/oY79pVvK2qSV5r2UDDltOGzairNpvNFC92LkDRZxKhuQC9rOvz95vvwrK06rbL39bDzpehmQBtzz5t/nn/38u3QedNXWfjmQ/Q8kXYw87r2Gq7vMj3GsoG2n+KBY/tsn5RtYubpos/CzTUfv823v3d37b1RRvAmkagQ7eXcR+LO9r2j3DAuOoft68/CHRXfzD9Y9fvYfF+tw538SafUNlAT9U02f6peQIdEY2LNVege5dm3M1pvkB3G5FATxdpmmZcoVkDxf2sGVlo5kB7H4GeqmnGFvpWgEYTmjdQ04wu9O0AjSQ0a6CmGV9o1kCHRhSaMVD/VX/4st99fsB4ulNGMwYaTqi191cV90RVVbWnOyEye6Duajjt2BeF+gtoX2xBt5eJYvMHuj7aWJrhAtrZ50C79XMGGi6UxTVpcROA3sWl6U3Yy/o9LT7dn4VMu1Y0e6DtcvFv/+ZvL1fxJHa1effDp00d1eLVoou4b4W/l7xqzxsobirxlH589/GSR/zp7Kff+zVoD9QOa/gzBdqvz/277y+i7dar6/Oq6u6BrgXav/s2LtZhLe6ffLAFDUuPQGH9CRRhe9nFX2wIz4SNKS7gu3U4ktz++hyBDhfN9hfKhk+x4WH83bSruv55+epjfLi4CX/4DD/FciQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQJBCUA6iMeX+J5dmCSpj3l1gmoALm/SWWHWiyeX+JZQeabN5fYrmBppv3l1h2oMnm/SWW91Psft7fn/GxQHc9Mu8v/gdlge56dN7fX68FOvT4vL9fcs77S2zaA5KM4/5Sm/qI7SFRkVpTAz1gGXmcXWLTAx02IoGerJcZedxfakUA9fuZQF9t9HF/qRUGVB6RQFAhQOOP+0utPKDChMoAyjDuL7UygIaKFCoJqK80oQKAjuchdkeHjNOfMSoA6It5iPuvZaedh5haMUBH8xAj0YnnIaZWDtDxPMTu1PMQUysKaMx5iKkVAzT2PMTUygDKMA8xtTKAMsxDTK08oJHmIaZWHtBI8xBTKwAozzzE1AoAKjuBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIEggSCBIIGg/wGdiBWbh+2PHwAAAABJRU5ErkJggg==" /><!-- --></p>
+</div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
